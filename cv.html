@@ -1,54 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Mon CV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="css/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/general.js" defer></script>
   </head>
   <body>
-    <div class="image_cv">
-      <img src="" alt="" />
-    </div>
+    <main class="container">
+      <h2>Mes Expériences</h2>
+      <br />
 
-    <section class="experiences">
-      <!-- EXPÉRIENCE (copiable) -->
-      <div class="experience">
-        <div class="exp-icon">
-          <img src="icons/placeholder-thumbnail-xml.jpg" alt="dev" />
-        </div>
+      <section class="experiences">
+        <article class="experience-card">
+          <div class="exp-icon">
+            <img src="https://via.placeholder.com/60" alt="Icone Dev" />
+          </div>
+          <div class="exp-content">
+            <h3>Développeur Web</h3>
+            <p class="exp-date">2023 - 2025</p>
+            <p>
+              Création de sites web et applications, optimisation des bases de
+              données et refonte graphique.
+            </p>
+          </div>
+        </article>
 
-        <div class="exp-content">
-          <h3>Développeur Web</h3>
-          <p class="exp-date">2023 - 2025</p>
-          <p>Création de sites web et applications.</p>
-        </div>
-      </div>
-      <!-- FIN EXPÉRIENCE -->
-
-      <!-- EXPÉRIENCE (copiable) -->
-    </section>
-    <section class="experiences">
-      <div class="experience">
-        <div class="exp-icon">
-          <img src="icons/Sans titre.jpg" alt="dev" />
-        </div>
-
-        <div class="exp-content">
-          <h3>mangeur de couscous</h3>
-          <p class="exp-date">2003 - 2026</p>
-          <p>couscous.</p>
-        </div>
-      </div>
-    </section>
+        <article class="experience-card">
+          <div class="exp-icon">
+            <img src="https://via.placeholder.com/60" alt="Icone Couscous" />
+          </div>
+          <div class="exp-content">
+            <h3>Testeur de Couscous</h3>
+            <p class="exp-date">2003 - 2026</p>
+            <p>
+              Dégustation critique et analyse approfondie des meilleures
+              recettes traditionnelles.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
 
     <footer id="footer"></footer>
   </body>
-  <script src="js/general.js"></script>
 </html>

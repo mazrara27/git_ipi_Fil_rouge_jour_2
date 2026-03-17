@@ -3,53 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio - Mon CV</title>
+    <title>Portfolio & Hobbies</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="css/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/general.js" defer></script>
   </head>
   <body>
-    <main class="portfolio-section">
-      <h2>Mon Portfolio & Hobbies</h2>
+    <main class="container">
+      <h2>Portfolio & Hobbies</h2>
+      <br />
 
-      <div class="portfolio-grid">
+      <section class="portfolio-grid">
         <article class="portfolio-item">
-          <img src="images/projet1.jpg" alt="Aperçu du projet 1" />
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+            alt="Projet Web"
+          />
           <div class="portfolio-content">
-            <h3>Site E-commerce</h3>
+            <h3>Projet Web App</h3>
             <p>
-              Création d'une boutique en ligne complète avec gestion du panier
-              et des paiements.
+              Une application web complète utilisant HTML, CSS et JS vanilla
+              avec une API REST.
             </p>
           </div>
         </article>
 
         <article class="portfolio-item">
-          <img src="images/projet2.jpg" alt="Aperçu du projet 2" />
+          <img
+            src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80"
+            alt="Code source"
+          />
           <div class="portfolio-content">
-            <h3>Design UI/UX</h3>
-            <p>Maquette d'une application mobile pour la gestion sportive.</p>
+            <h3>Bot Discord</h3>
+            <p>
+              Développement d'un robot d'administration de serveurs écrit en
+              Node.js.
+            </p>
           </div>
         </article>
 
         <article class="portfolio-item">
-          <img src="images/hobby.jpg" alt="Aperçu du hobby" />
+          <img
+            src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=600&q=80"
+            alt="Couscous"
+          />
           <div class="portfolio-content">
-            <h3>Photographie</h3>
+            <h3>Gastronomie</h3>
             <p>
-              Quelques clichés de mes voyages en Europe et de mon fameux
-              couscous.
+              Exploration culinaire, préparation et partage autour de plats
+              typiques régionaux.
             </p>
           </div>
         </article>
-      </div>
+      </section>
     </main>
 
     <footer id="footer"></footer>
-    <script src="js/general.js"></script>
   </body>
 </html>

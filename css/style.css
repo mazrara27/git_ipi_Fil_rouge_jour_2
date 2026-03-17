@@ -1,116 +1,292 @@
-*{
-    box-sizing: border-box;
-    color: black;
-}
-.footer{
-    text-align: center;
-}
-.experiences {
-  width: 80%;
-  margin: auto;
-}
-
-.experience {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 20px;
+/* =========================================
+   VARIABLES & RESET
+========================================= */
+:root {
+  --primary-color: #2563eb; /* Un bleu moderne - modifie cette valeur ! */
+  --text-color: #333333;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
 }
 
-.exp-icon img {
-  width: 40px;
-  height: 40px;
-  margin-right: 15px;
-}
-
-.exp-content h3 {
+/* Reset de base pour annuler les marges par défaut des navigateurs */
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
 }
 
-.exp-date {
-  font-size: 0.9em;
-  color: gray;
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Permet au footer de rester en bas */
 }
+
+/* Conteneur principal pour centrer le contenu */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+========================================= */
 .main-header {
   background: #111;
   color: white;
   padding: 15px 0;
+  position: sticky; /* Le menu reste visible au défilement */
+  top: 0;
+  z-index: 1000;
 }
 
 .nav {
-  width: 80%;
+  width: 90%;
+  max-width: 1100px;
   margin: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap; /* S'adapte sur mobile */
 }
 
 .logo {
-  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: white;
+  text-decoration: none;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
   gap: 20px;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
   color: white;
   text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
 }
 
 .nav-links a:hover {
-  text-decoration: underline;
-}
-/* --- SECTION PORTFOLIO / HOBBIES --- */
-
-.portfolio-section {
-  width: 80%; /* Aligné avec tes autres sections */
-  margin: 40px auto;
+  color: var(--primary-color);
 }
 
-.portfolio-section h2 {
-  text-align: center;
-  margin-bottom: 30px;
+/* =========================================
+   PAGE CV (Expériences)
+========================================= */
+.experiences {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Espacer les éléments de façon cohérente */
-.portfolio-grid {
-  display: grid;
-  /* Crée des colonnes automatiques de 300px minimum. S'adapte sur mobile ! */
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px; /* L'espacement parfait entre chaque carte */
+.experience-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
 }
 
-/* Ajouter une bordure et un style de "carte" */
-.portfolio-item {
-  border: 1px solid #ccc; /* La bordure demandée */
-  border-radius: 8px; /* Coins légèrement arrondis pour faire moderne */
-  overflow: hidden; /* Empêche l'image de déborder des coins arrondis */
-  background-color: #fcfcfc;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Petite ombre légère (optionnel) */
+.experience-card:hover {
+  transform: translateY(-2px); /* Petit effet au survol */
 }
 
-/* Gérer la taille des images */
-.portfolio-item img {
-  width: 100%; /* L'image prend toute la largeur de sa carte */
-  height: 200px; /* On force une hauteur identique pour toutes les images */
-  object-fit: cover; /* MAGIQUE : recadre l'image proprement sans la déformer ! */
-  display: block;
+.exp-icon img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
 }
 
-.portfolio-content {
-  padding: 20px; /* Espace intérieur pour que le texte ne colle pas à la bordure */
+.exp-content h3 {
+  color: var(--primary-color);
+  margin-bottom: 5px;
 }
 
-.portfolio-content h3 {
-  margin-top: 0;
+.exp-date {
+  font-size: 0.9em;
+  color: #64748b;
+  font-weight: bold;
   margin-bottom: 10px;
 }
 
-.portfolio-content p {
-  margin: 0;
-  color: #444; /* Gris foncé pour une meilleure lisibilité */
-  line-height: 1.5;
+/* =========================================
+   PAGE PORTFOLIO (Grille de projets)
+========================================= */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.portfolio-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* L'image remplit la zone sans se déformer */
+}
+
+.portfolio-content {
+  padding: 20px;
+}
+
+.portfolio-content h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto; /* Pousse le footer tout en bas */
+}
+
+.footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* =========================================
+   RESPONSIVE (Mobiles)
+========================================= */
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .experience-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+/* =========================================
+   PAGE CONTACT
+========================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Colonne info = 1/3, Colonne form = 2/3 */
+  gap: 40px;
+  margin-top: 30px;
+}
+
+/* Bloc d'informations à gauche */
+.contact-info {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  height: fit-content;
+}
+
+.contact-info a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Formulaire à droite */
+.contact-form {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bg-color);
+  transition: border-color 0.3s;
+}
+
+/* Effet quand on clique sur un champ */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-group textarea {
+  resize: vertical; /* Permet d'agrandir la zone de texte vers le bas uniquement */
+  min-height: 150px;
+}
+
+.btn-submit {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  filter: brightness(0.9); /* Assombrit légèrement le bouton au survol */
+}
+
+.btn-submit:active {
+  transform: scale(0.98); /* Petit effet d'enfoncement au clic */
+}
+
+/* RESPONSIVE: Sur mobile, on passe sur 1 seule colonne */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
 }
