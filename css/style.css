@@ -63,3 +63,54 @@
 .nav-links a:hover {
   text-decoration: underline;
 }
+/* --- SECTION PORTFOLIO / HOBBIES --- */
+
+.portfolio-section {
+  width: 80%; /* Aligné avec tes autres sections */
+  margin: 40px auto;
+}
+
+.portfolio-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Espacer les éléments de façon cohérente */
+.portfolio-grid {
+  display: grid;
+  /* Crée des colonnes automatiques de 300px minimum. S'adapte sur mobile ! */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px; /* L'espacement parfait entre chaque carte */
+}
+
+/* Ajouter une bordure et un style de "carte" */
+.portfolio-item {
+  border: 1px solid #ccc; /* La bordure demandée */
+  border-radius: 8px; /* Coins légèrement arrondis pour faire moderne */
+  overflow: hidden; /* Empêche l'image de déborder des coins arrondis */
+  background-color: #fcfcfc;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Petite ombre légère (optionnel) */
+}
+
+/* Gérer la taille des images */
+.portfolio-item img {
+  width: 100%; /* L'image prend toute la largeur de sa carte */
+  height: 200px; /* On force une hauteur identique pour toutes les images */
+  object-fit: cover; /* MAGIQUE : recadre l'image proprement sans la déformer ! */
+  display: block;
+}
+
+.portfolio-content {
+  padding: 20px; /* Espace intérieur pour que le texte ne colle pas à la bordure */
+}
+
+.portfolio-content h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.portfolio-content p {
+  margin: 0;
+  color: #444; /* Gris foncé pour une meilleure lisibilité */
+  line-height: 1.5;
+}
